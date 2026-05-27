@@ -5,7 +5,11 @@ import baseEnvUrl from './utils/environmentBaseUrl';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-require('dotenv').config();
+try {
+  require('dotenv').config();
+} catch (error) {
+  // dotenv is optional; proceed without it if not installed
+}
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -50,7 +54,7 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
-    // headless: false,
+    headless: false,
     // ignoreHTTPSErrors: true,
     // viewport: { width: 1280, height: 720 },
     // video: 'on-first-retry',
